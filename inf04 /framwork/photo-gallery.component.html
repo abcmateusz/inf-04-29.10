@@ -1,0 +1,28 @@
+<div class="container mt-3">
+    <h1>Kategorie zdjęć</h1>
+
+    <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" id="flowersSwitch" [(ngModel)]="showFlowers">
+        <label class="form-check-label" for="flowersSwitch">Kwiaty</label>
+    </div>
+    <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" id="animalsSwitch" [(ngModel)]="showAnimals">
+        <label class="form-check-label" for="animalsSwitch">Zwierzęta</label>
+    </div>
+    <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" id="carsSwitch" [(ngModel)]="showCars">
+        <label class="form-check-label" for="carsSwitch">Samochody</label>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-3 mb-3" *ngFor="let photo of photos">
+            <div *ngIf="isVisible(photo)" class="card">
+                <img [src]="'assets/images/' + photo.filename" [alt]="photo.alt" class="card-img-top rounded" style="margin:5px;">
+                <div class="card-body">
+                    <h5 class="card-title">Pobrań: {{photo.downloads}}</h5>
+                    <button class="btn btn-dark" (click)="toggleDownload(photo)">Pobierz</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
